@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金煎鍋貼 GOLDEN CRISP｜金黃酥脆，傳承手藝的極致美味</title>
+  <meta name="description" content="金煎鍋貼 — 三十年手藝，台灣在地豬肉、每日現包、現點現煎。線上點餐、冷凍禮盒宅配、門市據點資訊。" />
+
+  <!-- Fonts：典雅標題 Noto Serif TC ／ 內文 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wood:   { DEFAULT: '#3E2A1F', light: '#5C4033', dark: '#2A1C14' },
+            ember:  { DEFAULT: '#D9762B', light: '#E8944F', dark: '#B85F1C' },
+            cream:  { DEFAULT: '#F7F1E8', dark: '#EFE6D8' },
+            sand:   '#E2D3BC'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans:  ['"Noto Sans TC"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 40px -12px rgba(62,42,31,.25)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Icons：Lucide（介面圖示）＋ Font Awesome（社群品牌圖示） -->
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: "Noto Sans TC", system-ui, sans-serif; }
+    section[id] { scroll-margin-top: 80px; }
+
+    /* 紙質細紋背景 */
+    .paper {
+      background-color: #F7F1E8;
+      background-image: radial-gradient(rgba(62,42,31,.045) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* 進場動畫 */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* 菜單卡片切換動畫 */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .fade-up { animation: fadeUp .45s ease both; }
+
+    /* Toast */
+    @keyframes toastIn  { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes toastOut { to { opacity: 0; transform: translateY(16px) scale(.96); } }
+    .toast-in  { animation: toastIn .3s ease both; }
+    .toast-out { animation: toastOut .3s ease both; }
+
+    /* Badge 彈跳 */
+    @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+    .pop { animation: pop .4s ease; }
+
+    /* 成功打勾 */
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    .check-path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawCheck .6s .2s ease forwards; }
+
+    /* FAQ Accordion */
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .3s ease; }
+
+    /* 擬真地圖 */
+    .map-mock {
+      background-color: #EDE5D6;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,.9) 14px, transparent 14px),
+        linear-gradient(rgba(255,255,255,.9) 10px, transparent 10px),
+        linear-gradient(90deg, rgba(255,255,255,.55) 4px, transparent 4px),
+        linear-gradient(rgba(255,255,255,.55) 4px, transparent 4px);
+      background-size: 220px 100%, 100% 170px, 60px 100%, 100% 55px;
+      background-position: 40px 0, 0 60px, 0 0, 0 0;
+    }
+    @keyframes pinBounce { 0%,100% { transform: translate(-50%,-100%); } 50% { transform: translate(-50%,-115%); } }
+    .map-pin { animation: pinBounce 1.8s ease-in-out infinite; }
+    @keyframes ripple { from { transform: translate(-50%,-50%) scale(.4); opacity: .7; } to { transform: translate(-50%,-50%) scale(2.4); opacity: 0; } }
+    .map-ripple { animation: ripple 1.8s ease-out infinite; }
+
+    /* 隱藏水平捲軸（Tab 列手機版） */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    body.lock { overflow: hidden; }
+  </style>
+</head>
+
+<body class="paper text-wood antialiased">
+
+  <!-- =====================================================
+       1. HEADER / NAVIGATION
+  ====================================================== -->
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-40 transition-all duration-300">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
+      <!-- Logo -->
+      <a href="#top" class="group flex items-center gap-3" aria-label="金煎鍋貼 首頁">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ember text-cream shadow-soft transition group-hover:rotate-12">
+          <svg viewBox="0 0 32 32" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 20c2-8 22-8 24 0" />
+            <path d="M4 20c4 3 20 3 24 0" />
+            <path d="M10 15l1.5 2M16 13.5V16M22 15l-1.5 2" />
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span id="logoText" class="block font-serif text-xl font-bold tracking-wider text-cream transition-colors">金煎鍋貼</span>
+          <span id="logoSub" class="block text-[10px] tracking-[0.3em] text-cream/70 transition-colors">GOLDEN CRISP</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="主選單" class="hidden lg:block">
+        <ul id="desktopNav" class="flex items-center gap-7 text-sm font-medium text-cream/90 transition-colors">
+          <li><a href="#story"     class="nav-link hover:text-ember">品牌故事</a></li>
+          <li><a href="#menu"      class="nav-link hover:text-ember">熱門餐點</a></li>
+          <li><a href="#menu"      class="nav-link hover:text-ember" data-scroll-order>線上點餐</a></li>
+          <li><a href="#gifts"     class="nav-link hover:text-ember">冷凍禮盒</a></li>
+          <li><a href="#locations" class="nav-link hover:text-ember">門市據點</a></li>
+          <li><a href="#contact"   class="nav-link hover:text-ember">聯絡我們</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="cartBtn" type="button" aria-label="開啟購物車"
+          class="relative flex h-11 w-11 items-center justify-center rounded-full bg-cream/15 text-cream backdrop-blur transition hover:bg-ember hover:text-cream">
+          <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+          <span id="cartBadge" class="absolute -right-1 -top-1 hidden min-w-[20px] rounded-full bg-ember px-1.5 py-0.5 text-center text-[11px] font-bold leading-none text-white ring-2 ring-cream">0</span>
+        </button>
+        <a href="#menu" class="hidden rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-ember-dark sm:inline-flex">
+          立即點餐
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="開啟選單" aria-expanded="false"
+          class="flex h-11 w-11 items-center justify-center rounded-full bg-cream/15 text-cream backdrop-blur lg:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileNav" class="hidden border-t border-wood/10 bg-cream/95 backdrop-blur lg:hidden">
+      <ul class="mx-auto max-w-7xl space-y-1 px-5 py-4 text-base font-medium text-wood">
+        <li><a href="#story"     class="mobile-link block rounded-lg px-3 py-3 hover:bg-sand/50">品牌故事</a></li>
+        <li><a href="#menu"      class="mobile-link block rounded-lg px-3 py-3 hover:bg-sand/50">熱門餐點</a></li>
+        <li><a href="#menu"      class="mobile-link block rounded-lg px-3 py-3 hover:bg-sand/50">線上點餐</a></li>
+        <li><a href="#gifts"     class="mobile-link block rounded-lg px-3 py-3 hover:bg-sand/50">冷凍禮盒</a></li>
+        <li><a href="#locations" class="mobile-link block rounded-lg px-3 py-3 hover:bg-sand/50">門市據點</a></li>
+        <li><a href="#contact"   class="mobile-link block rounded-lg px-3 py-3 hover:bg-sand/50">聯絡我們</a></li>
+        <li class="pt-2"><a href="#menu" class="mobile-link block rounded-full bg-ember px-3 py-3 text-center font-semibold text-white">立即點餐</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =====================================================
+         2. HERO SECTION
+    ====================================================== -->
+    <section class="relative flex min-h-[100svh] items-center overflow-hidden bg-wood-dark" aria-label="主視覺">
+      <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=2000&q=80"
+           alt="剛起鍋、金黃酥脆的鍋貼" class="absolute inset-0 h-full w-full object-cover opacity-70" data-fallback />
+      <div class="absolute inset-0 bg-gradient-to-r from-wood-dark via-wood-dark/75 to-wood-dark/10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-wood-dark/80 via-transparent to-transparent"></div>
+
+      <div class="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-32 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-cream/25 px-4 py-1.5 text-xs tracking-[0.25em] text-cream/80">
+            <span class="h-1.5 w-1.5 rounded-full bg-ember"></span> SINCE 1996 · 台北
+          </p>
+          <h1 class="reveal font-serif text-4xl font-black leading-[1.2] text-cream sm:text-5xl lg:text-7xl">
+            金黃酥脆，<br />
+            <span class="text-ember-light">傳承手藝</span>的<br class="sm:hidden" />極致美味
+          </h1>
+          <p class="reveal mt-6 max-w-lg text-base leading-relaxed text-cream/80 sm:text-lg">
+            三十年不變的手工摺法，每一顆都在你點餐後才下鍋。<br class="hidden sm:block" />
+            薄皮、爆汁、焦脆冰花——這是我們對一顆鍋貼的全部堅持。
+          </p>
+          <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <a href="#menu" class="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-8 py-4 font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-ember-dark">
+              <i data-lucide="utensils" class="h-5 w-5"></i> 線上點餐
+            </a>
+            <a href="#locations" class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/40 px-8 py-4 font-semibold text-cream backdrop-blur transition hover:border-cream hover:bg-cream/10">
+              <i data-lucide="map-pin" class="h-5 w-5"></i> 探索門市
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#story" class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs tracking-[0.3em] text-cream/60 sm:flex" aria-label="向下捲動">
+        SCROLL <i data-lucide="chevrons-down" class="h-4 w-4 animate-bounce"></i>
+      </a>
+    </section>
+
+    <!-- =====================================================
+         3. BRAND STORY
+    ====================================================== -->
+    <section id="story" class="py-20 lg:py-32">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
+        <!-- 圖片拼貼 -->
+        <div class="reveal relative">
+          <div class="aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft">
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=80"
+                 alt="師傅手工包製鍋貼" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" data-fallback />
+          </div>
+          <div class="absolute -bottom-8 -right-2 w-1/2 overflow-hidden rounded-2xl border-[6px] border-cream shadow-soft sm:-right-8">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
+                 alt="溫暖木質調的門市空間" class="aspect-square h-full w-full object-cover" loading="lazy" data-fallback />
+          </div>
+          <div class="absolute -left-3 top-8 rounded-2xl bg-wood px-5 py-4 text-cream shadow-soft sm:-left-8">
+            <p class="font-serif text-3xl font-black text-ember-light">30</p>
+            <p class="text-xs tracking-widest">年老店手藝</p>
+          </div>
+        </div>
+
+        <!-- 文案 -->
+        <div>
+          <p class="reveal mb-3 text-sm font-semibold tracking-[0.3em] text-ember">OUR STORY</p>
+          <h2 class="reveal font-serif text-3xl font-bold leading-snug sm:text-4xl lg:text-5xl">一只平底鍋，<br />煎了三十年的初心</h2>
+          <p class="reveal mt-6 leading-loose text-wood-light">
+            1996 年，創辦人陳師傅在永康街口支起一口鐵鍋。沒有招牌，只有每天清晨四點開始揉的麵皮，與一份「寧可少賣，不能將就」的脾氣。
+            三十年後，我們換了更明亮的店面，但仍堅持每一顆鍋貼都由師傅親手摺出十八道褶。
+          </p>
+
+          <ul class="mt-10 space-y-6">
+            <li class="reveal flex gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ember/10 text-ember"><i data-lucide="leaf" class="h-6 w-6"></i></span>
+              <div>
+                <h3 class="font-serif text-lg font-bold">台灣在地溫體豬肉</h3>
+                <p class="mt-1 text-sm leading-relaxed text-wood-light">與屏東契作牧場合作，選用前腿肉與少量背脂，肥瘦七比三，肉汁飽滿不膩口。</p>
+              </div>
+            </li>
+            <li class="reveal flex gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ember/10 text-ember"><i data-lucide="hand" class="h-6 w-6"></i></span>
+              <div>
+                <h3 class="font-serif text-lg font-bold">每日現擀、現包</h3>
+                <p class="mt-1 text-sm leading-relaxed text-wood-light">麵皮不隔夜、內餡不預拌，當日備料當日售完，賣完就收攤。</p>
+              </div>
+            </li>
+            <li class="reveal flex gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ember/10 text-ember"><i data-lucide="flame" class="h-6 w-6"></i></span>
+              <div>
+                <h3 class="font-serif text-lg font-bold">黃金煎脆比例</h3>
+                <p class="mt-1 text-sm leading-relaxed text-wood-light">獨家麵粉水比例 1：12，中火燜煎 7 分鐘，煎出薄如蟬翼的金黃冰花底。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 數據展示 -->
+      <div class="mx-auto mt-24 max-w-7xl px-5 lg:px-8">
+        <div class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-wood/10 lg:grid-cols-4">
+          <div class="reveal bg-cream p-6 text-center sm:p-10">
+            <p class="font-serif text-3xl font-black text-ember sm:text-5xl"><span class="counter" data-target="10000">0</span>+</p>
+            <p class="mt-2 text-sm text-wood-light">每日賣出顆數</p>
+          </div>
+          <div class="reveal bg-cream p-6 text-center sm:p-10">
+            <p class="font-serif text-3xl font-black text-ember sm:text-5xl"><span class="counter" data-target="100">0</span>%</p>
+            <p class="mt-2 text-sm text-wood-light">現點現煎</p>
+          </div>
+          <div class="reveal bg-cream p-6 text-center sm:p-10">
+            <p class="font-serif text-3xl font-black text-ember sm:text-5xl"><span class="counter" data-target="30">0</span>年</p>
+            <p class="mt-2 text-sm text-wood-light">老店技術傳承</p>
+          </div>
+          <div class="reveal bg-cream p-6 text-center sm:p-10">
+            <p class="font-serif text-3xl font-black text-ember sm:text-5xl"><span class="counter" data-target="18">0</span>褶</p>
+            <p class="mt-2 text-sm text-wood-light">每顆手工摺紋</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. FEATURED MENU / ONLINE ORDERING
+    ====================================================== -->
+    <section id="menu" class="bg-wood py-20 text-cream lg:py-32">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="reveal mb-3 text-sm font-semibold tracking-[0.3em] text-ember-light">MENU · ONLINE ORDER</p>
+            <h2 class="reveal font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">熱門餐點・線上點餐</h2>
+            <p class="reveal mt-4 max-w-xl text-cream/70">選好餐點加入購物車，可選擇內用、外帶或冷凍宅配。門市自取約 15 分鐘即可取餐。</p>
+          </div>
+
+          <!-- Tabs -->
+          <div class="reveal -mx-5 overflow-x-auto px-5 no-scrollbar lg:mx-0 lg:px-0">
+            <div id="menuTabs" role="tablist" aria-label="菜單分類" class="inline-flex gap-2 rounded-full bg-wood-dark/60 p-1.5"></div>
+          </div>
+        </div>
+
+        <div id="menuGrid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. GIFT BOXES
+    ====================================================== -->
+    <section id="gifts" class="py-20 lg:py-32">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="text-center">
+          <p class="reveal mb-3 text-sm font-semibold tracking-[0.3em] text-ember">FROZEN GIFT BOX</p>
+          <h2 class="reveal font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">冷凍禮盒・把門市帶回家</h2>
+          <p class="reveal mx-auto mt-4 max-w-2xl text-wood-light">節慶送禮、家庭常備都合適。全台低溫宅配，滿 NT$1,500 免運。</p>
+        </div>
+
+        <!-- 特色 -->
+        <div class="mt-14 grid gap-4 sm:grid-cols-3">
+          <div class="reveal flex items-center gap-4 rounded-2xl border border-wood/10 bg-white/60 p-5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-wood text-cream"><i data-lucide="snowflake" class="h-6 w-6"></i></span>
+            <div><p class="font-bold">液態氮急速冷凍</p><p class="text-sm text-wood-light">-196°C 鎖住肉汁與麵皮彈性</p></div>
+          </div>
+          <div class="reveal flex items-center gap-4 rounded-2xl border border-wood/10 bg-white/60 p-5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-wood text-cream"><i data-lucide="timer" class="h-6 w-6"></i></span>
+            <div><p class="font-bold">在家 8 分鐘還原</p><p class="text-sm text-wood-light">免退冰，平底鍋直接煎</p></div>
+          </div>
+          <div class="reveal flex items-center gap-4 rounded-2xl border border-wood/10 bg-white/60 p-5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-wood text-cream"><i data-lucide="truck" class="h-6 w-6"></i></span>
+            <div><p class="font-bold">全程低溫配送</p><p class="text-sm text-wood-light">黑貓冷凍宅配，隔日到貨</p></div>
+          </div>
+        </div>
+
+        <div id="giftGrid" class="mt-10 grid gap-8 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. LOCATIONS & HOURS
+    ====================================================== -->
+    <section id="locations" class="bg-cream-dark py-20 lg:py-32">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div>
+          <p class="reveal mb-3 text-sm font-semibold tracking-[0.3em] text-ember">LOCATIONS</p>
+          <h2 class="reveal font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">門市據點與營業資訊</h2>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-5">
+          <!-- 門市列表 -->
+          <div id="storeList" class="flex gap-3 overflow-x-auto pb-2 no-scrollbar lg:col-span-2 lg:flex-col lg:overflow-visible lg:pb-0" role="tablist" aria-label="選擇門市"></div>
+
+          <!-- 門市詳情＋地圖 -->
+          <div class="overflow-hidden rounded-3xl bg-white shadow-soft lg:col-span-3">
+            <!-- 擬真 Google Maps UI -->
+            <div class="map-mock relative h-64 sm:h-80">
+              <!-- 綠地 / 河流裝飾 -->
+              <div class="absolute left-[8%] top-[12%] h-20 w-28 rounded-[40%] bg-[#CFE0B8]"></div>
+              <div class="absolute bottom-[10%] right-[6%] h-24 w-36 rounded-[45%] bg-[#CFE0B8]"></div>
+              <div class="absolute -right-10 top-0 h-full w-24 rotate-12 bg-[#B9D4E3]/80"></div>
+
+              <!-- 搜尋列 -->
+              <div class="absolute left-3 right-3 top-3 flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-sm shadow-md sm:right-auto sm:w-80">
+                <i data-lucide="search" class="h-4 w-4 text-gray-500"></i>
+                <span id="mapSearch" class="truncate text-gray-700">金煎鍋貼</span>
+              </div>
+
+              <!-- 縮放控制 -->
+              <div class="absolute bottom-3 right-3 flex flex-col overflow-hidden rounded-md bg-white text-gray-600 shadow-md">
+                <button type="button" class="map-zoom flex h-9 w-9 items-center justify-center border-b hover:bg-gray-50" data-zoom="1" aria-label="放大"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                <button type="button" class="map-zoom flex h-9 w-9 items-center justify-center hover:bg-gray-50" data-zoom="-1" aria-label="縮小"><i data-lucide="minus" class="h-4 w-4"></i></button>
+              </div>
+
+              <!-- Pin -->
+              <div id="mapCanvas" class="absolute inset-0 transition-transform duration-500">
+                <div id="mapPinWrap" class="absolute transition-all duration-700" style="left:50%;top:55%">
+                  <span class="map-ripple absolute left-1/2 top-1/2 h-10 w-10 rounded-full bg-ember/40"></span>
+                  <div class="map-pin absolute left-1/2 top-0">
+                    <svg width="38" height="48" viewBox="0 0 24 30" aria-hidden="true">
+                      <path d="M12 0C5.4 0 0 5.3 0 11.8 0 20.6 12 30 12 30s12-9.4 12-18.2C24 5.3 18.6 0 12 0z" fill="#D9762B"/>
+                      <circle cx="12" cy="11.5" r="4.5" fill="#fff"/>
+                    </svg>
+                  </div>
+                  <div id="mapLabel" class="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-2.5 py-1 text-xs font-bold text-wood shadow">金煎鍋貼</div>
+                </div>
+              </div>
+
+              <span class="absolute bottom-2 left-3 text-[10px] text-gray-500">地圖示意 · 實際位置請以 Google Maps 為準</span>
+            </div>
+
+            <!-- 門市資訊 -->
+            <div id="storeDetail" class="p-6 sm:p-8"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FAQ（常見問題 Accordion）
+    ====================================================== -->
+    <section id="faq" class="py-20 lg:py-32">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-3 lg:px-8">
+        <div>
+          <p class="reveal mb-3 text-sm font-semibold tracking-[0.3em] text-ember">FAQ</p>
+          <h2 class="reveal font-serif text-3xl font-bold sm:text-4xl">常見問題</h2>
+          <p class="reveal mt-4 text-wood-light">找不到答案嗎？歡迎透過 LINE 官方帳號或客服專線與我們聯繫。</p>
+          <a href="#contact" class="reveal mt-6 inline-flex items-center gap-2 font-semibold text-ember hover:underline">聯絡我們 <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+        <div id="faqList" class="space-y-3 lg:col-span-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       7. FOOTER
+  ====================================================== -->
+  <footer id="contact" class="bg-wood-dark text-cream/80">
+    <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+      <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <p class="font-serif text-2xl font-bold text-cream">金煎鍋貼</p>
+          <p class="mt-1 text-xs tracking-[0.3em] text-cream/50">GOLDEN CRISP · SINCE 1996</p>
+          <p class="mt-5 text-sm leading-relaxed">一只鍋、一雙手、三十年。<br />把最踏實的味道，煎給每一位客人。</p>
+          <div class="mt-6 flex gap-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full bg-cream/10 transition hover:bg-ember hover:text-white"><i class="fa-brands fa-instagram text-lg"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full bg-cream/10 transition hover:bg-ember hover:text-white"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+            <a href="https://line.me/" target="_blank" rel="noopener" aria-label="LINE 官方帳號" class="flex h-10 w-10 items-center justify-center rounded-full bg-cream/10 transition hover:bg-ember hover:text-white"><i class="fa-brands fa-line text-lg"></i></a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <p class="font-serif text-lg font-bold text-cream">快速連結</p>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="#story" class="hover:text-ember-light">品牌故事</a></li>
+            <li><a href="#menu" class="hover:text-ember-light">線上點餐</a></li>
+            <li><a href="#gifts" class="hover:text-ember-light">冷凍禮盒</a></li>
+            <li><a href="#locations" class="hover:text-ember-light">門市據點</a></li>
+            <li><a href="#faq" class="hover:text-ember-light">常見問題</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <p class="font-serif text-lg font-bold text-cream">聯絡我們</p>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li class="flex gap-3"><i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-ember-light"></i><a href="tel:0223456789" class="hover:text-ember-light">客服專線 (02) 2345-6789</a></li>
+            <li class="flex gap-3"><i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-ember-light"></i><a href="mailto:hello@goldencrisp.tw" class="hover:text-ember-light">hello@goldencrisp.tw</a></li>
+            <li class="flex gap-3"><i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-ember-light"></i><span>客服時間：週一至週五 10:00–18:00</span></li>
+            <li class="flex gap-3"><i data-lucide="building-2" class="mt-0.5 h-4 w-4 shrink-0 text-ember-light"></i><span>金煎餐飲股份有限公司<br />統一編號 12345678</span></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <p class="font-serif text-lg font-bold text-cream">訂閱電子報</p>
+          <p class="mt-5 text-sm">搶先收到新品上市、節慶禮盒預購與會員專屬優惠。</p>
+          <form id="newsletterForm" class="mt-5" novalidate>
+            <label for="newsletterEmail" class="sr-only">電子郵件</label>
+            <div class="flex overflow-hidden rounded-full bg-cream/10 ring-1 ring-cream/15 focus-within:ring-ember">
+              <input id="newsletterEmail" type="email" required placeholder="you@example.com"
+                     class="w-full min-w-0 bg-transparent px-5 py-3 text-sm text-cream placeholder:text-cream/40 focus:outline-none" />
+              <button type="submit" class="shrink-0 bg-ember px-5 text-sm font-semibold text-white transition hover:bg-ember-dark">訂閱</button>
+            </div>
+            <p id="newsletterMsg" class="mt-3 hidden text-sm"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-14 flex flex-col gap-4 border-t border-cream/10 pt-8 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year"></span> 金煎鍋貼 GOLDEN CRISP. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="policy-link hover:text-cream" data-policy="privacy">隱私權政策</a>
+          <a href="#" class="policy-link hover:text-cream" data-policy="terms">服務條款</a>
+          <a href="#" class="policy-link hover:text-cream" data-policy="refund">退換貨說明</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 手機版底部懸浮點餐列 -->
+  <div id="mobileCartBar" class="fixed inset-x-3 bottom-3 z-30 hidden sm:hidden">
+    <button type="button" id="mobileCartBarBtn" class="flex w-full items-center justify-between rounded-full bg-wood px-5 py-3.5 text-cream shadow-soft">
+      <span class="flex items-center gap-2 text-sm"><i data-lucide="shopping-bag" class="h-5 w-5 text-ember-light"></i> <span id="mobileBarCount">0</span> 件商品</span>
+      <span class="text-sm font-bold">查看購物車 · NT$<span id="mobileBarTotal">0</span></span>
+    </button>
+  </div>
+
+  <!-- =====================================================
+       CART DRAWER
+  ====================================================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-wood-dark/50 opacity-0 backdrop-blur-sm transition-opacity duration-300"></div>
+  <aside id="cartDrawer" aria-label="購物車" aria-hidden="true"
+         class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md translate-x-full flex-col bg-cream shadow-2xl transition-transform duration-300 ease-out">
+    <div class="flex items-center justify-between border-b border-wood/10 px-6 py-5">
+      <h2 class="flex items-center gap-2 font-serif text-xl font-bold"><i data-lucide="shopping-bag" class="h-5 w-5 text-ember"></i> 我的購物車</h2>
+      <button type="button" id="cartClose" class="flex h-10 w-10 items-center justify-center rounded-full hover:bg-sand/60" aria-label="關閉購物車"><i data-lucide="x" class="h-5 w-5"></i></button>
+    </div>
+
+    <div id="cartItems" class="flex-1 space-y-4 overflow-y-auto px-6 py-5"></div>
+
+    <div id="cartFooter" class="border-t border-wood/10 bg-white/60 px-6 py-5">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-wood-light">小計</span><span>NT$<span id="cartSubtotal">0</span></span></div>
+        <div class="flex justify-between"><span class="text-wood-light">包裝費</span><span>NT$0</span></div>
+        <p class="text-xs text-wood-light/80">＊宅配運費將於結帳時依配送方式計算</p>
+      </div>
+      <div class="mt-4 flex items-end justify-between border-t border-dashed border-wood/20 pt-4">
+        <span class="font-bold">總金額</span>
+        <span class="font-serif text-2xl font-black text-ember">NT$<span id="cartTotal">0</span></span>
+      </div>
+      <button type="button" id="checkoutBtn" class="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-ember py-4 font-semibold text-white transition hover:bg-ember-dark disabled:cursor-not-allowed disabled:bg-wood/30">
+        前往結帳 <i data-lucide="arrow-right" class="h-5 w-5"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================
+       CHECKOUT MODAL
+  ====================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-[60] hidden items-end justify-center bg-wood-dark/60 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-cream shadow-2xl sm:rounded-3xl">
+
+      <!-- 表單畫面 -->
+      <div id="checkoutFormView">
+        <div class="sticky top-0 z-10 flex items-center justify-between border-b border-wood/10 bg-cream px-6 py-5">
+          <h2 id="checkoutTitle" class="font-serif text-xl font-bold">確認訂單</h2>
+          <button type="button" class="modal-close flex h-10 w-10 items-center justify-center rounded-full hover:bg-sand/60" aria-label="關閉"><i data-lucide="x" class="h-5 w-5"></i></button>
+        </div>
+
+        <form id="checkoutForm" class="space-y-7 px-6 py-6" novalidate>
+          <!-- 取餐方式 -->
+          <fieldset>
+            <legend class="mb-3 text-sm font-bold">取餐方式</legend>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="orderType" value="dine" class="peer sr-only" checked />
+                <span class="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-wood/10 bg-white p-4 text-sm transition peer-checked:border-ember peer-checked:bg-ember/5 peer-checked:text-ember">
+                  <i data-lucide="utensils-crossed" class="h-6 w-6"></i> 內用
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="orderType" value="takeout" class="peer sr-only" />
+                <span class="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-wood/10 bg-white p-4 text-sm transition peer-checked:border-ember peer-checked:bg-ember/5 peer-checked:text-ember">
+                  <i data-lucide="shopping-bag" class="h-6 w-6"></i> 外帶自取
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="orderType" value="delivery" class="peer sr-only" />
+                <span class="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-wood/10 bg-white p-4 text-sm transition peer-checked:border-ember peer-checked:bg-ember/5 peer-checked:text-ember">
+                  <i data-lucide="truck" class="h-6 w-6"></i> 冷凍宅配
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 門市 / 時間（內用、外帶） -->
+          <div id="storeFields" class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="coStore" class="mb-1.5 block text-sm font-bold">取餐門市</label>
+              <select id="coStore" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20"></select>
+            </div>
+            <div>
+              <label for="coTime" class="mb-1.5 block text-sm font-bold">預計到店時間</label>
+              <select id="coTime" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20"></select>
+            </div>
+            <div id="peopleField">
+              <label for="coPeople" class="mb-1.5 block text-sm font-bold">內用人數</label>
+              <select id="coPeople" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20">
+                <option>1 位</option><option selected>2 位</option><option>3 位</option><option>4 位</option><option>5 位以上</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 宅配地址 -->
+          <div id="deliveryFields" class="hidden space-y-4">
+            <div>
+              <label for="coAddress" class="mb-1.5 block text-sm font-bold">收件地址 <span class="text-ember">*</span></label>
+              <input id="coAddress" type="text" placeholder="例：台北市大安區永康街 12 號 3 樓" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20" />
+              <p class="field-error mt-1 hidden text-xs text-red-600" data-for="coAddress">請填寫收件地址</p>
+            </div>
+            <div class="flex items-start gap-3 rounded-xl bg-ember/10 p-4 text-sm text-wood">
+              <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-ember"></i>
+              <p>冷凍宅配運費 NT$160，訂單滿 NT$1,500 免運。現煎餐點將以冷凍生品出貨。</p>
+            </div>
+          </div>
+
+          <!-- 聯絡資訊 -->
+          <fieldset class="grid gap-4 sm:grid-cols-2">
+            <legend class="mb-3 text-sm font-bold sm:col-span-2">聯絡資訊</legend>
+            <div>
+              <label for="coName" class="mb-1.5 block text-sm">姓名 <span class="text-ember">*</span></label>
+              <input id="coName" type="text" autocomplete="name" placeholder="王小明" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20" />
+              <p class="field-error mt-1 hidden text-xs text-red-600" data-for="coName">請填寫姓名</p>
+            </div>
+            <div>
+              <label for="coPhone" class="mb-1.5 block text-sm">手機號碼 <span class="text-ember">*</span></label>
+              <input id="coPhone" type="tel" autocomplete="tel" placeholder="0912345678" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20" />
+              <p class="field-error mt-1 hidden text-xs text-red-600" data-for="coPhone">請輸入 09 開頭的 10 碼手機號碼</p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="coEmail" class="mb-1.5 block text-sm">電子郵件（選填，寄送訂單明細）</label>
+              <input id="coEmail" type="email" autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20" />
+              <p class="field-error mt-1 hidden text-xs text-red-600" data-for="coEmail">電子郵件格式不正確</p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="coNote" class="mb-1.5 block text-sm">備註</label>
+              <textarea id="coNote" rows="2" placeholder="例：辣椒醬另外裝、不要香菜" class="w-full rounded-xl border border-wood/15 bg-white px-4 py-3 text-sm focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- 付款方式 -->
+          <fieldset>
+            <legend class="mb-3 text-sm font-bold">付款方式</legend>
+            <div class="flex flex-wrap gap-3 text-sm">
+              <label class="cursor-pointer"><input type="radio" name="payment" value="現場付款" class="peer sr-only" checked /><span class="inline-block rounded-full border border-wood/15 bg-white px-4 py-2 transition peer-checked:border-ember peer-checked:bg-ember peer-checked:text-white">現場 / 貨到付款</span></label>
+              <label class="cursor-pointer"><input type="radio" name="payment" value="信用卡" class="peer sr-only" /><span class="inline-block rounded-full border border-wood/15 bg-white px-4 py-2 transition peer-checked:border-ember peer-checked:bg-ember peer-checked:text-white">信用卡</span></label>
+              <label class="cursor-pointer"><input type="radio" name="payment" value="LINE Pay" class="peer sr-only" /><span class="inline-block rounded-full border border-wood/15 bg-white px-4 py-2 transition peer-checked:border-ember peer-checked:bg-ember peer-checked:text-white">LINE Pay</span></label>
+            </div>
+          </fieldset>
+
+          <!-- 訂單摘要 -->
+          <div class="rounded-2xl bg-white p-5">
+            <p class="mb-3 text-sm font-bold">訂單摘要</p>
+            <ul id="coSummary" class="space-y-2 text-sm"></ul>
+            <div class="mt-4 space-y-1.5 border-t border-dashed border-wood/20 pt-4 text-sm">
+              <div class="flex justify-between"><span class="text-wood-light">小計</span><span>NT$<span id="coSubtotal">0</span></span></div>
+              <div class="flex justify-between"><span class="text-wood-light">運費</span><span id="coShipping">NT$0</span></div>
+              <div class="flex items-end justify-between pt-2"><span class="font-bold">應付總額</span><span class="font-serif text-2xl font-black text-ember">NT$<span id="coTotal">0</span></span></div>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-3 text-sm">
+            <input id="coAgree" type="checkbox" class="mt-1 h-4 w-4 accent-[#D9762B]" />
+            <span>我已閱讀並同意 <a href="#" class="policy-link text-ember underline" data-policy="terms">服務條款</a> 與 <a href="#" class="policy-link text-ember underline" data-policy="privacy">隱私權政策</a></span>
+          </label>
+          <p class="field-error -mt-5 hidden text-xs text-red-600" data-for="coAgree">請勾選同意條款</p>
+
+          <div class="flex flex-col-reverse gap-3 sm:flex-row">
+            <button type="button" class="modal-close w-full rounded-full border border-wood/20 py-4 font-semibold transition hover:bg-sand/50 sm:w-1/3">返回購物車</button>
+            <button type="submit" id="submitOrderBtn" class="flex w-full items-center justify-center gap-2 rounded-full bg-ember py-4 font-semibold text-white transition hover:bg-ember-dark sm:w-2/3">
+              <i data-lucide="check-circle-2" class="h-5 w-5"></i> 確認送出訂單
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 成功畫面 -->
+      <div id="checkoutSuccessView" class="hidden px-6 py-12 text-center sm:px-12">
+        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-ember/10">
+          <svg viewBox="0 0 52 52" class="h-14 w-14" fill="none" stroke="#D9762B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="check-path" d="M14 27l8 8 16-17" />
+          </svg>
+        </div>
+        <h2 class="mt-6 font-serif text-3xl font-bold">訂單已建立！</h2>
+        <p class="mt-3 text-wood-light">感謝您的訂購，我們已開始為您準備。</p>
+        <div class="mx-auto mt-8 max-w-sm space-y-3 rounded-2xl bg-white p-6 text-left text-sm">
+          <div class="flex justify-between"><span class="text-wood-light">訂單編號</span><span id="successOrderNo" class="font-mono font-bold"></span></div>
+          <div class="flex justify-between"><span class="text-wood-light">取餐方式</span><span id="successType" class="font-bold"></span></div>
+          <div class="flex justify-between gap-4"><span class="shrink-0 text-wood-light" id="successInfoLabel">取餐門市</span><span id="successInfo" class="text-right font-bold"></span></div>
+          <div class="flex justify-between"><span class="text-wood-light">付款方式</span><span id="successPayment" class="font-bold"></span></div>
+          <div class="flex justify-between border-t border-dashed border-wood/20 pt-3"><span class="font-bold">付款金額</span><span id="successTotal" class="font-serif text-xl font-black text-ember"></span></div>
+        </div>
+        <p class="mt-6 text-xs text-wood-light">訂單通知簡訊已發送至 <span id="successPhone"></span></p>
+        <button type="button" class="modal-close mt-8 rounded-full bg-wood px-10 py-4 font-semibold text-cream transition hover:bg-wood-light">繼續逛逛</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 政策說明 Modal -->
+  <div id="policyModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-wood-dark/60 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+    <div class="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-cream p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="policyTitle" class="font-serif text-2xl font-bold"></h2>
+        <button type="button" id="policyClose" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-sand/60" aria-label="關閉"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="policyBody" class="mt-4 space-y-3 text-sm leading-relaxed text-wood-light"></div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toastContainer" class="pointer-events-none fixed inset-x-0 bottom-20 z-[80] flex flex-col items-center gap-2 px-4 sm:bottom-auto sm:left-auto sm:right-6 sm:top-24 sm:items-end"></div>
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 圖片載入失敗時的備援（暖色漸層佔位圖） ---------- */
+    const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8944F"/><stop offset="1" stop-color="#5C4033"/></linearGradient></defs>' +
+      '<rect width="800" height="600" fill="url(#g)"/>' +
+      '<g fill="none" stroke="#F7F1E8" stroke-width="10" stroke-linecap="round" opacity=".85">' +
+      '<path d="M300 330c25-90 175-90 200 0"/><path d="M300 330c50 35 150 35 200 0"/>' +
+      '<path d="M360 285l12 18M400 272v22M440 285l-12 18"/></g></svg>'
+    );
+    function attachFallback(img) {
+      img.addEventListener('error', function onErr() {
+        img.removeEventListener('error', onErr);
+        img.src = FALLBACK_IMG;
+      });
+    }
+    document.querySelectorAll('img[data-fallback]').forEach(attachFallback);
+
+    const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w || 700}&q=80`;
+
+    /* ---------- 資料 ---------- */
+    const CATEGORIES = [
+      { key: 'potsticker', label: '招牌鍋貼', icon: 'flame' },
+      { key: 'dumpling',   label: '精選水餃', icon: 'soup' },
+      { key: 'soup',       label: '湯品／飲料', icon: 'cup-soda' },
+      { key: 'side',       label: '經典小菜', icon: 'salad' }
+    ];
+
+    const MENU = [
+      // 招牌鍋貼
+      { id: 'p1', cat: 'potsticker', name: '招牌豬肉鍋貼', desc: '屏東溫體豬、手摺十八褶，金黃冰花底一咬爆汁。', price: 80,  unit: '10 顆', img: U('photo-1496116218417-1a781b1c416c'), tags: ['人氣', '爆汁'], spicy: 0 },
+      { id: 'p2', cat: 'potsticker', name: '韭黃鮮蝦鍋貼', desc: '整尾白蝦搭配當季韭黃，鮮甜脆口。',               price: 120, unit: '10 顆', img: U('photo-1563245372-f21724e3856d'), tags: ['主廚推薦'], spicy: 0 },
+      { id: 'p3', cat: 'potsticker', name: '麻辣牛肉鍋貼', desc: '澳洲牛肋條手剁，以自製花椒麻辣油調餡。',           price: 130, unit: '10 顆', img: U('photo-1534422298391-e4f8c172dddb'), tags: ['爆汁'], spicy: 3 },
+      { id: 'p4', cat: 'potsticker', name: '高麗菜豬肉鍋貼', desc: '梨山高麗菜鹽漬脫水，清甜不出水。',               price: 85,  unit: '10 顆', img: U('photo-1541696432-82c6da8ce7bf'), tags: ['經典'], spicy: 0 },
+      // 精選水餃
+      { id: 'd1', cat: 'dumpling', name: '鮮肉水餃',     desc: '皮Q餡嫩，沾點醬油膏與蒜泥最對味。',       price: 75,  unit: '10 顆', img: U('photo-1529692236671-f1f6cf9683ba'), tags: ['人氣'], spicy: 0 },
+      { id: 'd2', cat: 'dumpling', name: '紅油抄手',     desc: '薄皮餛飩淋上川味紅油與炒香芝麻。',         price: 90,  unit: '10 顆', img: U('photo-1626804475297-41608ea09aeb'), tags: ['開胃'], spicy: 2 },
+      { id: 'd3', cat: 'dumpling', name: '玉米豬肉水餃', desc: '甜玉米粒一顆顆在嘴裡爆開，孩子最愛。',     price: 80,  unit: '10 顆', img: U('photo-1617093727343-374698b1b08d'), tags: ['兒童推薦'], spicy: 0 },
+      { id: 'd4', cat: 'dumpling', name: '素三鮮水餃',   desc: '香菇、木耳、豆干與青江菜，蛋奶素可食。',   price: 75,  unit: '10 顆', img: U('photo-1585032226651-759b368d7246'), tags: ['素食'], spicy: 0 },
+      // 湯品 / 飲料
+      { id: 's1', cat: 'soup', name: '酸辣湯',         desc: '豆腐、筍絲、木耳與蛋花，黑醋與白胡椒恰到好處。', price: 50, unit: '碗', img: U('photo-1547592180-85f173990554'), tags: ['人氣'], spicy: 1 },
+      { id: 's2', cat: 'soup', name: '玉米濃湯',       desc: '新鮮玉米粒熬煮，濃郁溫潤。',                   price: 45, unit: '碗', img: U('photo-1569718212165-3a8278d5f624'), tags: [], spicy: 0 },
+      { id: 's3', cat: 'soup', name: '古早味冬瓜茶',   desc: '冬瓜與黑糖慢火熬製，無人工香料。',             price: 35, unit: '杯', img: U('photo-1556679343-c7306c1976bc'), tags: ['解膩'], spicy: 0 },
+      { id: 's4', cat: 'soup', name: '手工無糖豆漿',   desc: '非基改黃豆每日現磨，溫冷皆可。',               price: 35, unit: '杯', img: U('photo-1600271886742-f049cd451bba'), tags: ['健康'], spicy: 0 },
+      // 小菜
+      { id: 'c1', cat: 'side', name: '涼拌小黃瓜',  desc: '拍碎入味，蒜香與香油交織。',             price: 40, unit: '盤', img: U('photo-1512058564366-18510be2db19'), tags: ['清爽'], spicy: 1 },
+      { id: 'c2', cat: 'side', name: '滷味拼盤',    desc: '豆干、海帶、滷蛋，老滷汁慢燉入味。',     price: 70, unit: '盤', img: U('photo-1544025162-d76694265947'), tags: ['人氣'], spicy: 0 },
+      { id: 'c3', cat: 'side', name: '麻辣鴨血',    desc: '嫩滑鴨血配上嫩豆腐，越吃越過癮。',       price: 60, unit: '盤', img: U('photo-1585032226651-759b368d7246'), tags: ['重口味'], spicy: 2 },
+      { id: 'c4', cat: 'side', name: '皮蛋豆腐',    desc: '嫩豆腐配溏心皮蛋、肉鬆與特調醬汁。',     price: 50, unit: '盤', img: U('photo-1617093727343-374698b1b08d'), tags: [], spicy: 0 }
+    ];
+
+    const GIFTS = [
+      { id: 'g1', name: '招財金煎鍋貼禮盒', count: '50 入', desc: '招牌豬肉 30 入＋韭黃鮮蝦 20 入，附特製沾醬兩包與金箔提袋。', price: 1280, oldPrice: 1480, img: U('photo-1496116218417-1a781b1c416c', 900), tag: '節慶熱銷' },
+      { id: 'g2', name: '闔家團圓綜合組',   count: '80 入', desc: '鍋貼 40 入＋水餃 40 入，四種口味一次滿足，家庭常備首選。', price: 1680, oldPrice: 1960, img: U('photo-1563245372-f21724e3856d', 900), tag: '最划算' },
+      { id: 'g3', name: '小資嚐鮮組',       count: '30 入', desc: '招牌豬肉、高麗菜、麻辣牛肉各 10 入，第一次品嚐最推薦。',   price: 690,  oldPrice: 780,  img: U('photo-1534422298391-e4f8c172dddb', 900), tag: '新手推薦' }
+    ];
+
+    const STORES = [
+      { id: 'flagship', name: '永康旗艦店', badge: '旗艦店', address: '台北市大安區永康街 12 號', phone: '(02) 2345-6789', hours: [['週一至週五', '11:00 – 21:00'], ['週六、日', '10:30 – 21:30']], note: '提供 40 席內用座位・設有開放式煎台', platforms: ['uber', 'panda'], pin: { x: 46, y: 58 } },
+      { id: 'xinyi',    name: '信義店',     badge: '',       address: '台北市信義區松仁路 58 號 B1', phone: '(02) 2722-1688', hours: [['每日', '11:00 – 21:30']], note: '百貨美食街內・可使用商場停車', platforms: ['uber', 'panda'], pin: { x: 62, y: 45 } },
+      { id: 'zhongshan',name: '中山店',     badge: '',       address: '台北市中山區南京西路 20 巷 3 號', phone: '(02) 2511-3366', hours: [['週二至週日', '11:00 – 20:30'], ['週一', '公休']], note: '捷運中山站 4 號出口步行 3 分鐘', platforms: ['panda'], pin: { x: 38, y: 40 } },
+      { id: 'banqiao',  name: '板橋店',     badge: '新開幕', address: '新北市板橋區縣民大道二段 7 號', phone: '(02) 2960-8899', hours: [['每日', '10:30 – 21:00']], note: '近板橋車站・提供外帶快速取餐窗口', platforms: ['uber'], pin: { x: 30, y: 62 } }
+    ];
+
+    const FAQS = [
+      { q: '線上點餐後多久可以取餐？', a: '門市外帶自取一般約 15 分鐘完成，尖峰時段（11:30–13:00、17:30–19:00）可能需 20–30 分鐘，完成後會以簡訊通知您。' },
+      { q: '冷凍鍋貼要怎麼煎才好吃？', a: '免退冰！平底鍋加少許油，排入鍋貼以中火煎 1 分鐘，倒入「麵粉水」（1 匙麵粉＋ 120ml 水）至鍋貼 1/3 高度，蓋鍋燜煎 6–7 分鐘至水分收乾、底部金黃即可起鍋。' },
+      { q: '冷凍禮盒可以保存多久？', a: '-18°C 冷凍可保存 60 天，請勿退冰後再次冷凍。收到商品請立即放入冷凍庫。' },
+      { q: '有提供外送服務嗎？', a: '各門市皆可透過 Uber Eats 或 foodpanda 外送（依門市合作平台而定），請於平台搜尋「金煎鍋貼」。冷凍禮盒則提供全台低溫宅配。' },
+      { q: '宅配運費如何計算？可以指定到貨日嗎？', a: '冷凍宅配運費 NT$160，單筆滿 NT$1,500 免運。下單後 1–3 個工作天出貨，可於備註欄指定希望到貨日（不含週日及國定假日）。' },
+      { q: '可以開立統一編號發票或大量團購嗎？', a: '可以。結帳時請於備註欄填寫統一編號與抬頭；企業團購或 30 盒以上禮盒訂購，請來電客服專線享專屬優惠。' }
+    ];
+
+    const POLICIES = {
+      privacy: { title: '隱私權政策', body: ['金煎鍋貼重視您的個人資料保護。您於本網站填寫之姓名、電話、地址與電子郵件，僅用於訂單處理、配送與客服聯繫。', '未經您的同意，我們不會將個人資料提供給第三方，但配合物流配送、金流處理或依法令要求者不在此限。', '您可隨時來信 hello@goldencrisp.tw 要求查詢、更正或刪除您的個人資料。'] },
+      terms:   { title: '服務條款', body: ['本網站之線上點餐服務，訂單成立以系統發送之訂單編號為準。', '門市餐點於備餐後恕無法取消；冷凍禮盒於出貨前可來電取消。', '商品圖片僅供參考，實際內容以實物為準。本公司保留修改、終止服務之權利。'] },
+      refund:  { title: '退換貨說明', body: ['食品屬易腐敗商品，依《通訊交易解除權合理例外情事適用準則》不適用七天鑑賞期。', '若收到商品有破損、退冰或內容物短少，請於到貨 24 小時內拍照並聯繫客服，我們將盡速為您補寄或退款。'] }
+    };
+
+    const PRODUCTS = {};
+    MENU.forEach(p => { PRODUCTS[p.id] = p; });
+    GIFTS.forEach(g => { PRODUCTS[g.id] = { ...g, unit: g.count }; });
+
+    /* ---------- 工具 ---------- */
+    const $  = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+    const fmt = n => n.toLocaleString('zh-TW');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const refreshIcons = () => { if (window.lucide) window.lucide.createIcons(); };
+
+    /* =====================================================
+       Header 捲動樣式 / 手機選單
+    ====================================================== */
+    const header = $('#siteHeader');
+    const darkTextTargets = [$('#logoText'), $('#logoSub'), $('#desktopNav')];
+    function onScroll() {
+      const scrolled = window.scrollY > 40;
+      header.classList.toggle('bg-cream/90', scrolled);
+      header.classList.toggle('backdrop-blur-md', scrolled);
+      header.classList.toggle('shadow-soft', scrolled);
+      $('#logoText').classList.toggle('text-cream', !scrolled);
+      $('#logoText').classList.toggle('text-wood', scrolled);
+      $('#logoSub').classList.toggle('text-cream/70', !scrolled);
+      $('#logoSub').classList.toggle('text-wood/60', scrolled);
+      $('#desktopNav').classList.toggle('text-cream/90', !scrolled);
+      $('#desktopNav').classList.toggle('text-wood', scrolled);
+      ['#cartBtn', '#mobileMenuBtn'].forEach(sel => {
+        const b = $(sel);
+        b.classList.toggle('bg-cream/15', !scrolled);
+        b.classList.toggle('text-cream', !scrolled);
+        b.classList.toggle('bg-wood/5', scrolled);
+        b.classList.toggle('text-wood', scrolled);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    void darkTextTargets;
+
+    const mobileNav = $('#mobileNav');
+    const mobileMenuBtn = $('#mobileMenuBtn');
+    function setMobileNav(open) {
+      mobileNav.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="h-5 w-5"></i>`;
+      if (open) { header.classList.add('bg-cream/90', 'backdrop-blur-md'); }
+      else { onScroll(); }
+      refreshIcons();
+    }
+    mobileMenuBtn.addEventListener('click', () => setMobileNav(mobileNav.classList.contains('hidden')));
+    $$('.mobile-link').forEach(a => a.addEventListener('click', () => setMobileNav(false)));
+
+    /* =====================================================
+       Reveal 進場動畫 & 數字計數
+    ====================================================== */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    $$('.reveal').forEach(el => revealObserver.observe(el));
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = Number(el.dataset.target);
+        const duration = 1600;
+        const start = performance.now();
+        const tick = now => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    $$('.counter').forEach(el => counterObserver.observe(el));
+
+    /* =====================================================
+       菜單 Tabs + 卡片
+    ====================================================== */
+    let activeCat = 'potsticker';
+    const tabsEl = $('#menuTabs');
+    const gridEl = $('#menuGrid');
+
+    function renderTabs() {
+      tabsEl.innerHTML = CATEGORIES.map(c => {
+        const active = c.key === activeCat;
+        return `<button type="button" role="tab" aria-selected="${active}" data-cat="${c.key}"
+          class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition
+          ${active ? 'bg-ember text-white shadow-soft' : 'text-cream/70 hover:text-cream'}">
+          <i data-lucide="${c.icon}" class="h-4 w-4"></i>${c.label}</button>`;
+      }).join('');
+    }
+
+    function spicyHTML(level) {
+      if (!level) return '';
+      let s = '';
+      for (let i = 0; i < 3; i++) {
+        s += `<i data-lucide="flame" class="h-3.5 w-3.5 ${i < level ? 'text-red-500 fill-red-500' : 'text-cream/20'}"></i>`;
+      }
+      return `<span class="flex items-center gap-0.5" title="辣度 ${level}/3" aria-label="辣度 ${level} 級">${s}</span>`;
+    }
+
+    function tagClass(tag) {
+      if (tag === '人氣') return 'bg-ember text-white';
+      if (tag === '爆汁') return 'bg-amber-300 text-wood-dark';
+      if (tag === '素食') return 'bg-emerald-600 text-white';
+      return 'bg-cream/90 text-wood';
+    }
+
+    function renderMenu() {
+      const items = MENU.filter(m => m.cat === activeCat);
+      gridEl.innerHTML = items.map((m, i) => `
+        <article class="fade-up group flex flex-col overflow-hidden rounded-3xl bg-wood-light/40 ring-1 ring-cream/10 transition hover:-translate-y-1 hover:ring-ember/50" style="animation-delay:${i * 70}ms">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="${m.img}" alt="${esc(m.name)}" loading="lazy" class="menu-img h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+            <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
+              ${m.tags.map(t => `<span class="rounded-full px-2.5 py-1 text-[11px] font-bold ${tagClass(t)}">${esc(t)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-cream">${esc(m.name)}</h3>
+              ${spicyHTML(m.spicy)}
+            </div>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/60">${esc(m.desc)}</p>
+            <div class="mt-5 flex items-center justify-between">
+              <p><span class="font-serif text-2xl font-black text-ember-light">NT$${m.price}</span><span class="ml-1 text-xs text-cream/50">/ ${esc(m.unit)}</span></p>
+              <button type="button" class="add-to-cart flex items-center gap-1.5 rounded-full bg-cream px-4 py-2.5 text-sm font-bold text-wood transition hover:bg-ember hover:text-white active:scale-95" data-id="${m.id}" aria-label="將 ${esc(m.name)} 加入購物車">
+                <i data-lucide="plus" class="h-4 w-4"></i> 加入
+              </button>
+            </div>
+          </div>
+        </article>`).join('');
+      $$('.menu-img', gridEl).forEach(attachFallback);
+      refreshIcons();
+    }
+
+    tabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn || btn.dataset.cat === activeCat) return;
+      activeCat = btn.dataset.cat;
+      renderTabs();
+      renderMenu();
+    });
+
+    /* =====================================================
+       禮盒
+    ====================================================== */
+    function renderGifts() {
+      $('#giftGrid').innerHTML = GIFTS.map((g, i) => `
+        <article class="reveal group overflow-hidden rounded-3xl bg-white shadow-soft ${i === 0 ? 'lg:ring-2 lg:ring-ember' : ''}">
+          <div class="relative aspect-[16/11] overflow-hidden">
+            <img src="${g.img}" alt="${esc(g.name)}" loading="lazy" class="gift-img h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <span class="absolute left-4 top-4 rounded-full bg-wood px-3 py-1 text-xs font-bold text-cream">${esc(g.tag)}</span>
+            <span class="absolute bottom-4 right-4 rounded-full bg-cream/95 px-3 py-1 font-serif text-sm font-bold text-wood">${esc(g.count)}</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl font-bold">${esc(g.name)}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-wood-light">${esc(g.desc)}</p>
+            <div class="mt-5 flex items-end gap-2">
+              <span class="font-serif text-3xl font-black text-ember">NT$${fmt(g.price)}</span>
+              <span class="pb-1 text-sm text-wood-light line-through">NT$${fmt(g.oldPrice)}</span>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <button type="button" class="add-to-cart flex items-center justify-center gap-1.5 rounded-full border-2 border-wood py-3 text-sm font-bold transition hover:bg-wood hover:text-cream" data-id="${g.id}">
+                <i data-lucide="shopping-cart" class="h-4 w-4"></i> 加入購物車
+              </button>
+              <button type="button" class="buy-now flex items-center justify-center gap-1.5 rounded-full bg-ember py-3 text-sm font-bold text-white transition hover:bg-ember-dark" data-id="${g.id}">
+                <i data-lucide="zap" class="h-4 w-4"></i> 直接購買
+              </button>
+            </div>
+          </div>
+        </article>`).join('');
+      $$('.gift-img').forEach(attachFallback);
+      $$('#giftGrid .reveal').forEach(el => revealObserver.observe(el));
+    }
+
+    /* =====================================================
+       門市據點
+    ====================================================== */
+    let activeStore = STORES[0].id;
+    let mapZoom = 1;
+
+    function platformBadge(p) {
+      return p === 'uber'
+        ? '<span class="inline-flex items-center gap-1.5 rounded-lg bg-black px-3 py-1.5 text-xs font-bold text-white"><span class="h-2 w-2 rounded-full bg-[#06C167]"></span>Uber Eats</span>'
+        : '<span class="inline-flex items-center gap-1.5 rounded-lg bg-[#D70F64] px-3 py-1.5 text-xs font-bold text-white"><i data-lucide="bike" class="h-3.5 w-3.5"></i>foodpanda</span>';
+    }
+
+    function isOpenNow(store) {
+      // 以簡化規則判斷（依當地時間 10:30–21:30 視為營業中；中山店週一公休）
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      if (store.id === 'zhongshan' && now.getDay() === 1) return false;
+      return mins >= 630 && mins <= 1290;
+    }
+
+    function renderStores() {
+      $('#storeList').innerHTML = STORES.map(s => {
+        const active = s.id === activeStore;
+        const open = isOpenNow(s);
+        return `<button type="button" role="tab" aria-selected="${active}" data-store="${s.id}"
+          class="min-w-[220px] shrink-0 rounded-2xl border-2 p-5 text-left transition lg:min-w-0
+          ${active ? 'border-ember bg-white shadow-soft' : 'border-transparent bg-white/50 hover:bg-white'}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif text-lg font-bold">${esc(s.name)}</span>
+            ${s.badge ? `<span class="rounded-full bg-ember/10 px-2 py-0.5 text-[11px] font-bold text-ember">${esc(s.badge)}</span>` : ''}
+          </div>
+          <p class="mt-1.5 text-sm text-wood-light">${esc(s.address)}</p>
+          <p class="mt-3 flex items-center gap-1.5 text-xs font-medium ${open ? 'text-emerald-700' : 'text-wood-light'}">
+            <span class="h-2 w-2 rounded-full ${open ? 'bg-emerald-500' : 'bg-gray-400'}"></span>${open ? '營業中' : '休息中'}
+          </p>
+        </button>`;
+      }).join('');
+
+      const s = STORES.find(x => x.id === activeStore);
+      const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address);
+      $('#storeDetail').innerHTML = `
+        <div class="fade-up">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h3 class="font-serif text-2xl font-bold">金煎鍋貼 ${esc(s.name)}</h3>
+              <p class="mt-1 text-sm text-wood-light">${esc(s.note)}</p>
+            </div>
+            <a href="${mapsUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-wood px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-wood-light">
+              <i data-lucide="navigation" class="h-4 w-4"></i> 開啟導航
+            </a>
+          </div>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            <ul class="space-y-4 text-sm">
+              <li class="flex gap-3"><i data-lucide="map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-ember"></i><span>${esc(s.address)}</span></li>
+              <li class="flex gap-3"><i data-lucide="phone" class="mt-0.5 h-5 w-5 shrink-0 text-ember"></i><a href="tel:${s.phone.replace(/[^0-9]/g, '')}" class="hover:text-ember">${esc(s.phone)}</a></li>
+            </ul>
+            <div class="flex gap-3 text-sm">
+              <i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-ember"></i>
+              <dl class="flex-1 space-y-1.5">
+                ${s.hours.map(h => `<div class="flex justify-between gap-4"><dt class="text-wood-light">${esc(h[0])}</dt><dd class="font-medium">${esc(h[1])}</dd></div>`).join('')}
+              </dl>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-wood/10 pt-5">
+            <p class="mb-3 text-xs font-bold tracking-widest text-wood-light">外送合作平台</p>
+            <div class="flex flex-wrap gap-2">${s.platforms.map(platformBadge).join('')}</div>
+          </div>
+        </div>`;
+
+      // 更新地圖
+      const pin = $('#mapPinWrap');
+      pin.style.left = s.pin.x + '%';
+      pin.style.top = s.pin.y + '%';
+      $('#mapLabel').textContent = '金煎鍋貼 ' + s.name;
+      $('#mapSearch').textContent = '金煎鍋貼 ' + s.name + ' — ' + s.address;
+      refreshIcons();
+    }
+
+    $('#storeList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-store]');
+      if (!btn) return;
+      activeStore = btn.dataset.store;
+      renderStores();
+    });
+
+    $$('.map-zoom').forEach(btn => btn.addEventListener('click', () => {
+      mapZoom = Math.min(1.6, Math.max(0.8, mapZoom + Number(btn.dataset.zoom) * 0.2));
+      $('#mapCanvas').style.transform = `scale(${mapZoom})`;
+    }));
+
+    /* =====================================================
+       FAQ Accordion
+    ====================================================== */
+    function renderFaq() {
+      $('#faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="faq-item reveal rounded-2xl border border-wood/10 bg-white/70 ${i === 0 ? 'open' : ''}">
+          <h3>
+            <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold" aria-expanded="${i === 0}" aria-controls="faq-${i}" id="faq-btn-${i}">
+              <span>${esc(f.q)}</span>
+              <span class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ember/10 text-ember"><i data-lucide="plus" class="h-4 w-4"></i></span>
+            </button>
+          </h3>
+          <div id="faq-${i}" class="faq-body" role="region" aria-labelledby="faq-btn-${i}">
+            <div class="overflow-hidden"><p class="px-6 pb-6 text-sm leading-loose text-wood-light">${esc(f.a)}</p></div>
+          </div>
+        </div>`).join('');
+      $$('#faqList .reveal').forEach(el => revealObserver.observe(el));
+    }
+
+    $('#faqList').addEventListener('click', e => {
+      const btn = e.target.closest('.faq-btn');
+      if (!btn) return;
+      const item = btn.closest('.faq-item');
+      const willOpen = !item.classList.contains('open');
+      $$('.faq-item').forEach(it => {
+        it.classList.remove('open');
+        $('.faq-btn', it).setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    /* =====================================================
+       Toast
+    ====================================================== */
+    function toast(message, type = 'success') {
+      const el = document.createElement('div');
+      const icon = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'info';
+      const color = type === 'error' ? 'text-red-400' : 'text-ember-light';
+      el.className = 'toast-in pointer-events-auto flex items-center gap-3 rounded-2xl bg-wood px-5 py-3.5 text-sm text-cream shadow-soft';
+      el.setAttribute('role', 'status');
+      el.innerHTML = `<i data-lucide="${icon}" class="h-5 w-5 shrink-0 ${color}"></i><span>${message}</span>`;
+      $('#toastContainer').appendChild(el);
+      refreshIcons();
+      setTimeout(() => {
+        el.classList.replace('toast-in', 'toast-out');
+        el.addEventListener('animationend', () => el.remove(), { once: true });
+      }, 2400);
+    }
+
+    /* =====================================================
+       購物車
+    ====================================================== */
+    const STORAGE_KEY = 'goldencrisp_cart_v1';
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        Object.keys(parsed).forEach(k => { if (!PRODUCTS[k] || parsed[k] < 1) delete parsed[k]; });
+        return parsed;
+      } catch (err) { return {}; }
+    }
+    function saveCart() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (err) { /* 無痕模式等無法儲存時忽略 */ }
+    }
+
+    const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
+    const cartSubtotal = () => Object.entries(cart).reduce((sum, [id, q]) => sum + PRODUCTS[id].price * q, 0);
+
+    function addToCart(id, qty = 1, silent = false) {
+      cart[id] = (cart[id] || 0) + qty;
+      saveCart();
+      updateCartUI();
+      const badge = $('#cartBadge');
+      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+      if (!silent) toast(`已將「${esc(PRODUCTS[id].name)}」加入購物車`);
+    }
+    function setQty(id, qty) {
+      if (qty < 1) { delete cart[id]; } else { cart[id] = Math.min(qty, 99); }
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cartCount();
+      const subtotal = cartSubtotal();
+
+      const badge = $('#cartBadge');
+      badge.textContent = count > 99 ? '99+' : count;
+      badge.classList.toggle('hidden', count === 0);
+
+      $('#mobileCartBar').classList.toggle('hidden', count === 0);
+      $('#mobileBarCount').textContent = count;
+      $('#mobileBarTotal').textContent = fmt(subtotal);
+
+      $('#cartSubtotal').textContent = fmt(subtotal);
+      $('#cartTotal').textContent = fmt(subtotal);
+      $('#checkoutBtn').disabled = count === 0;
+
+      const itemsEl = $('#cartItems');
+      if (count === 0) {
+        itemsEl.innerHTML = `
+          <div class="flex h-full flex-col items-center justify-center py-16 text-center">
+            <span class="flex h-20 w-20 items-center justify-center rounded-full bg-sand/60 text-wood-light"><i data-lucide="shopping-bag" class="h-9 w-9"></i></span>
+            <p class="mt-5 font-serif text-lg font-bold">購物車還是空的</p>
+            <p class="mt-1 text-sm text-wood-light">來一盤剛起鍋的鍋貼吧！</p>
+            <a href="#menu" class="drawer-link mt-6 rounded-full bg-ember px-6 py-3 text-sm font-semibold text-white hover:bg-ember-dark">瀏覽菜單</a>
+          </div>`;
+      } else {
+        itemsEl.innerHTML = Object.entries(cart).map(([id, q]) => {
+          const p = PRODUCTS[id];
+          return `
+          <div class="flex gap-4 rounded-2xl bg-white p-3">
+            <img src="${p.img}" alt="${esc(p.name)}" class="cart-img h-20 w-20 shrink-0 rounded-xl object-cover" />
+            <div class="flex min-w-0 flex-1 flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="truncate font-bold">${esc(p.name)}</p>
+                  <p class="text-xs text-wood-light">NT$${fmt(p.price)} / ${esc(p.unit)}</p>
+                </div>
+                <button type="button" class="cart-remove flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-wood-light hover:bg-red-50 hover:text-red-600" data-id="${id}" aria-label="移除 ${esc(p.name)}">
+                  <i data-lucide="trash-2" class="h-4 w-4"></i>
+                </button>
+              </div>
+              <div class="mt-auto flex items-center justify-between pt-2">
+                <div class="flex items-center rounded-full border border-wood/15">
+                  <button type="button" class="cart-dec flex h-8 w-8 items-center justify-center rounded-full hover:bg-sand/60" data-id="${id}" aria-label="減少數量"><i data-lucide="minus" class="h-3.5 w-3.5"></i></button>
+                  <span class="w-8 text-center text-sm font-bold" aria-live="polite">${q}</span>
+                  <button type="button" class="cart-inc flex h-8 w-8 items-center justify-center rounded-full hover:bg-sand/60" data-id="${id}" aria-label="增加數量"><i data-lucide="plus" class="h-3.5 w-3.5"></i></button>
+                </div>
+                <p class="font-serif font-bold text-ember">NT$${fmt(p.price * q)}</p>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+        $$('.cart-img', itemsEl).forEach(attachFallback);
+      }
+      refreshIcons();
+    }
+
+    // 全站「加入購物車」/「直接購買」事件委派
+    document.addEventListener('click', e => {
+      const add = e.target.closest('.add-to-cart');
+      if (add) { addToCart(add.dataset.id); return; }
+      const buy = e.target.closest('.buy-now');
+      if (buy) { addToCart(buy.dataset.id, 1, true); openCheckout(); }
+    });
+
+    $('#cartItems').addEventListener('click', e => {
+      const inc = e.target.closest('.cart-inc');
+      const dec = e.target.closest('.cart-dec');
+      const rm  = e.target.closest('.cart-remove');
+      const link = e.target.closest('.drawer-link');
+      if (inc) setQty(inc.dataset.id, cart[inc.dataset.id] + 1);
+      if (dec) setQty(dec.dataset.id, cart[dec.dataset.id] - 1);
+      if (rm)  { const name = PRODUCTS[rm.dataset.id].name; setQty(rm.dataset.id, 0); toast(`已移除「${esc(name)}」`, 'info'); }
+      if (link) closeCart();
+    });
+
+    // Drawer 開關
+    const overlay = $('#cartOverlay');
+    const drawer  = $('#cartDrawer');
+    function openCart() {
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => { overlay.classList.remove('opacity-0'); drawer.classList.remove('translate-x-full'); });
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lock');
+    }
+    function closeCart() {
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      drawer.setAttribute('aria-hidden', 'true');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+      if ($('#checkoutModal').classList.contains('hidden')) document.body.classList.remove('lock');
+    }
+    $('#cartBtn').addEventListener('click', openCart);
+    $('#mobileCartBarBtn').addEventListener('click', openCart);
+    $('#cartClose').addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+
+    /* =====================================================
+       結帳 Modal
+    ====================================================== */
+    const modal = $('#checkoutModal');
+    const form  = $('#checkoutForm');
+    const SHIPPING_FEE = 160;
+    const FREE_SHIPPING = 1500;
+    const TYPE_LABEL = { dine: '內用', takeout: '外帶自取', delivery: '冷凍宅配' };
+
+    // 初始化門市與時間選單
+    $('#coStore').innerHTML = STORES.map(s => `<option value="${s.id}">${esc(s.name)}｜${esc(s.address)}</option>`).join('');
+    function buildTimeOptions() {
+      const now = new Date();
+      const opts = ['<option value="asap">盡快（約 15 分鐘）</option>'];
+      const t = new Date(now.getTime() + 30 * 60000);
+      t.setMinutes(Math.ceil(t.getMinutes() / 15) * 15, 0, 0);
+      for (let i = 0; i < 12; i++) {
+        const d = new Date(t.getTime() + i * 15 * 60000);
+        const mins = d.getHours() * 60 + d.getMinutes();
+        if (d.getDate() !== now.getDate() || mins > 1290) break;
+        if (mins < 630) continue;
+        const label = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        opts.push(`<option value="${label}">${label}</option>`);
+      }
+      $('#coTime').innerHTML = opts.join('');
+    }
+
+    const getOrderType = () => form.querySelector('input[name="orderType"]:checked').value;
+    const getShipping = () => (getOrderType() === 'delivery' && cartSubtotal() < FREE_SHIPPING ? SHIPPING_FEE : 0);
+
+    function updateCheckoutSummary() {
+      const type = getOrderType();
+      $('#storeFields').classList.toggle('hidden', type === 'delivery');
+      $('#deliveryFields').classList.toggle('hidden', type !== 'delivery');
+      $('#peopleField').classList.toggle('hidden', type !== 'dine');
+      $('label[for="coTime"]').textContent = type === 'dine' ? '預計到店時間' : '預計取餐時間';
+
+      $('#coSummary').innerHTML = Object.entries(cart).map(([id, q]) => {
+        const p = PRODUCTS[id];
+        return `<li class="flex justify-between gap-4"><span>${esc(p.name)} <span class="text-wood-light">× ${q}</span></span><span>NT$${fmt(p.price * q)}</span></li>`;
+      }).join('');
+      const sub = cartSubtotal();
+      const ship = getShipping();
+      $('#coSubtotal').textContent = fmt(sub);
+      $('#coShipping').innerHTML = type !== 'delivery' ? 'NT$0' : (ship ? `NT$${ship}` : '<span class="text-emerald-700">免運</span>');
+      $('#coTotal').textContent = fmt(sub + ship);
+    }
+    $$('input[name="orderType"]', form).forEach(r => r.addEventListener('change', () => { clearErrors(); updateCheckoutSummary(); }));
+
+    function openCheckout() {
+      if (cartCount() === 0) { toast('購物車是空的喔', 'error'); return; }
+      closeCart();
+      buildTimeOptions();
+      $('#coStore').value = activeStore;
+      $('#checkoutFormView').classList.remove('hidden');
+      $('#checkoutSuccessView').classList.add('hidden');
+      updateCheckoutSummary();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('lock');
+      modal.firstElementChild.scrollTop = 0;
+    }
+    function closeCheckout() {
+      const fromSuccess = !$('#checkoutSuccessView').classList.contains('hidden');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('lock');
+      if (!fromSuccess && cartCount() > 0) openCart();
+    }
+    $('#checkoutBtn').addEventListener('click', openCheckout);
+    $$('.modal-close', modal).forEach(b => b.addEventListener('click', closeCheckout));
+    modal.addEventListener('click', e => { if (e.target === modal) closeCheckout(); });
+
+    // 驗證
+    function showError(id, show) {
+      const msg = $(`.field-error[data-for="${id}"]`);
+      const input = document.getElementById(id);
+      if (msg) msg.classList.toggle('hidden', !show);
+      if (input && input.type !== 'checkbox') {
+        input.classList.toggle('border-red-500', show);
+        input.classList.toggle('border-wood/15', !show);
+      }
+      return !show;
+    }
+    function clearErrors() { $$('.field-error', form).forEach(el => showError(el.dataset.for, false)); }
+
+    function validate() {
+      const type = getOrderType();
+      const name = $('#coName').value.trim();
+      const phone = $('#coPhone').value.replace(/[\s-]/g, '');
+      const email = $('#coEmail').value.trim();
+      let ok = true;
+      ok = showError('coName', !name) && ok;
+      ok = showError('coPhone', !/^09\d{8}$/.test(phone)) && ok;
+      ok = showError('coEmail', email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+      ok = showError('coAddress', type === 'delivery' && $('#coAddress').value.trim().length < 6) && ok;
+      ok = showError('coAgree', !$('#coAgree').checked) && ok;
+      return ok;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!validate()) {
+        toast('請確認標示紅字的欄位', 'error');
+        const firstErr = $('.field-error:not(.hidden)', form);
+        if (firstErr) firstErr.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const btn = $('#submitOrderBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> 訂單送出中…';
+
+      // 模擬 API 請求
+      setTimeout(() => {
+        const type = getOrderType();
+        const total = cartSubtotal() + getShipping();
+        const d = new Date();
+        const orderNo = 'GC' + d.getFullYear().toString().slice(2) +
+          String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') +
+          '-' + Math.floor(1000 + Math.random() * 9000);
+        const store = STORES.find(s => s.id === $('#coStore').value);
+        const timeVal = $('#coTime').value;
+
+        $('#successOrderNo').textContent = orderNo;
+        $('#successType').textContent = TYPE_LABEL[type];
+        if (type === 'delivery') {
+          $('#successInfoLabel').textContent = '收件地址';
+          $('#successInfo').textContent = $('#coAddress').value.trim();
+        } else {
+          $('#successInfoLabel').textContent = type === 'dine' ? '用餐門市' : '取餐門市';
+          $('#successInfo').textContent = `${store.name}・${timeVal === 'asap' ? '約 15 分鐘後' : timeVal}${type === 'dine' ? '・' + $('#coPeople').value : ''}`;
+        }
+        $('#successPayment').textContent = form.querySelector('input[name="payment"]:checked').value;
+        $('#successTotal').textContent = 'NT$' + fmt(total);
+        const phone = $('#coPhone').value.replace(/[\s-]/g, '');
+        $('#successPhone').textContent = phone.slice(0, 4) + '-***-' + phone.slice(-3);
+
+        // 清空購物車與表單
+        cart = {};
+        saveCart();
+        updateCartUI();
+        form.reset();
+        clearErrors();
+
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="check-circle-2" class="h-5 w-5"></i> 確認送出訂單';
+
+        $('#checkoutFormView').classList.add('hidden');
+        // 重新觸發打勾動畫
+        const view = $('#checkoutSuccessView');
+        const path = $('.check-path', view);
+        path.classList.remove('check-path'); void path.getBoundingClientRect(); path.classList.add('check-path');
+        view.classList.remove('hidden');
+        modal.firstElementChild.scrollTop = 0;
+        refreshIcons();
+      }, 1200);
+    });
+
+    /* =====================================================
+       電子報訂閱
+    ====================================================== */
+    $('#newsletterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = $('#newsletterEmail');
+      const msg = $('#newsletterMsg');
+      const val = input.value.trim();
+      msg.classList.remove('hidden');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        msg.className = 'mt-3 text-sm text-red-400';
+        msg.textContent = '請輸入有效的電子郵件地址。';
+        return;
+      }
+      msg.className = 'mt-3 text-sm text-ember-light';
+      msg.textContent = '訂閱成功！首封電子報將附上 9 折優惠碼 🥟';
+      input.value = '';
+      toast('感謝訂閱金煎鍋貼電子報');
+    });
+
+    /* =====================================================
+       政策 Modal
+    ====================================================== */
+    const policyModal = $('#policyModal');
+    document.addEventListener('click', e => {
+      const link = e.target.closest('.policy-link');
+      if (!link) return;
+      e.preventDefault();
+      const p = POLICIES[link.dataset.policy];
+      $('#policyTitle').textContent = p.title;
+      $('#policyBody').innerHTML = p.body.map(t => `<p>${esc(t)}</p>`).join('');
+      policyModal.classList.remove('hidden');
+      policyModal.classList.add('flex');
+    });
+    function closePolicy() { policyModal.classList.add('hidden'); policyModal.classList.remove('flex'); }
+    $('#policyClose').addEventListener('click', closePolicy);
+    policyModal.addEventListener('click', e => { if (e.target === policyModal) closePolicy(); });
+
+    /* ---------- ESC 關閉 ---------- */
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (!policyModal.classList.contains('hidden')) closePolicy();
+      else if (!modal.classList.contains('hidden')) closeCheckout();
+      else if (!drawer.classList.contains('translate-x-full')) closeCart();
+      else if (!mobileNav.classList.contains('hidden')) setMobileNav(false);
+    });
+
+    /* =====================================================
+       初始化
+    ====================================================== */
+    $('#year').textContent = new Date().getFullYear();
+    renderTabs();
+    renderMenu();
+    renderGifts();
+    renderStores();
+    renderFaq();
+    updateCartUI();
+    refreshIcons();
+  })();
+  </script>
+</body>
+</html>
