@@ -3,7 +3,7 @@
  * - 其他資源（圖示、CDN 腳本、字型、圖片）：先用快取、背景更新
  * 更新網站內容後，請把 VERSION 加一，讓舊快取被清掉。
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `golden-crisp-${VERSION}`;
 const APP_SHELL = [
   './',
